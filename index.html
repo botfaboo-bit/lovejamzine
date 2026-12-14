@@ -249,6 +249,18 @@ body{padding-top:54px}
 .fb-th.z{opacity:0}
 @media (max-width:620px){#fbStage{margin:0 -10px}}
 html,body{overflow-x:clip}
+/* natural shadows */
+#fbWrap::after{display:none}
+.fb-sd{position:absolute;inset:0;pointer-events:none;z-index:35;border-radius:2px;box-shadow:inset 0 0 28px rgba(45,28,10,.09),0 1px 2px rgba(40,25,8,.14),0 9px 14px -5px rgba(40,25,8,.18),0 28px 40px -16px rgba(40,25,8,.26);transition:left .6s cubic-bezier(.45,0,.2,1),right .6s cubic-bezier(.45,0,.2,1)}
+#fbWrap[data-m=front] .fb-sd{left:50%}#fbWrap[data-m=back] .fb-sd{right:50%}
+.fb-th-l,.fb-th-r,.fb-th-b{box-shadow:none}
+.fb-th-l{background:repeating-linear-gradient(90deg,#f4f0e6 0 1.6px,#d3cab6 1.6px 2.6px)}
+.fb-th-r{background:repeating-linear-gradient(270deg,#f4f0e6 0 1.6px,#d3cab6 1.6px 2.6px)}
+.fb-th-b{background:repeating-linear-gradient(180deg,#f4f0e6 0 1.6px,#d3cab6 1.6px 2.6px)}
+.fb-fold{width:18%;margin-left:-9%}
+.fb-fold .sh{background:linear-gradient(90deg,transparent 0,rgba(38,24,8,.04) 10%,rgba(38,24,8,.11) 24%,rgba(38,24,8,.22) 37%,rgba(38,24,8,.38) 45%,rgba(38,24,8,.5) 50%,rgba(38,24,8,.38) 55%,rgba(38,24,8,.22) 63%,rgba(38,24,8,.11) 76%,rgba(38,24,8,.04) 90%,transparent 100%)}
+.fb-fold .th{display:block;top:0;bottom:0;width:1px;margin-left:0;border-radius:0;filter:none;background:rgba(35,20,6,.3);box-shadow:1px 0 0 rgba(255,255,255,.4)}
+.fb-fold.front .th{left:calc(50% + 9px)}.fb-fold.back .th{left:calc(50% - 9px)}
 .fb-hint{margin:12px 0 0;font-size:12px;color:var(--muted);letter-spacing:.06em}
 </style>
 </head>
@@ -339,7 +351,7 @@ html,body{overflow-x:clip}
         <h3>翻閱《角落》</h3>
         <p class="fb-sub">試閱部分跨頁，完整內容請至商店選購。</p>
         <div id="fbStage" tabindex="0" role="region" aria-label="《角落》試閱翻書">
-          <div id="fbWrap"><div id="fbBook"></div><i class="fb-th fb-th-l" id="fbTl"></i><i class="fb-th fb-th-r" id="fbTr"></i><i class="fb-th fb-th-b"></i><div class="fb-fold" id="fbFold" aria-hidden="true"><i class="sh"></i><i class="ho"></i><i class="th"></i></div></div>
+          <div id="fbWrap"><div id="fbBook"></div><i class="fb-sd"></i><i class="fb-th fb-th-l" id="fbTl"></i><i class="fb-th fb-th-r" id="fbTr"></i><i class="fb-th fb-th-b"></i><div class="fb-fold" id="fbFold" aria-hidden="true"><i class="sh"></i><i class="ho"></i><i class="th"></i></div></div>
         </div>
         <div class="fb-ctl"><button type="button" class="fb-btn" id="fbPrev" aria-label="上一頁">←</button><span class="fb-lab" id="fbLab" aria-live="polite">封面</span><button type="button" class="fb-btn" id="fbNext" aria-label="下一頁">→</button></div>
         <p class="fb-hint">點書頁邊緣、左右拖曳，或按箭頭翻頁</p>
@@ -439,7 +451,7 @@ function dims(){var sw=stage.clientWidth||320;land=sw>=2*MINW+40;pw=land?Math.mi
 dims();
 var frag=[];
 for(var i=0;i<N;i++){var d=document.createElement('div');d.className='fb-pg';if(HARD[i])d.setAttribute('data-density','hard');var im=new Image();im.src='preview/p'+(i<10?'0':'')+i+'.jpg';im.alt=i===0?'《角落》封面':(i===N-1?'《角落》封底':'');im.draggable=false;d.appendChild(im);frag.push(d);}
-pf=new St.PageFlip(book,{width:360,height:507,size:'stretch',minWidth:MINW,maxWidth:600,minHeight:Math.round(MINW*R),maxHeight:900,showCover:true,usePortrait:false,maxShadowOpacity:.5,drawShadow:true,flippingTime:850,mobileScrollSupport:true,swipeDistance:25,startPage:0});
+pf=new St.PageFlip(book,{width:360,height:507,size:'stretch',minWidth:MINW,maxWidth:600,minHeight:Math.round(MINW*R),maxHeight:900,showCover:true,usePortrait:false,maxShadowOpacity:.38,drawShadow:true,flippingTime:850,mobileScrollSupport:true,swipeDistance:25,startPage:0});
 pf.loadFromHTML(frag);
 function ui(){
   var last=idx>=N-1;
