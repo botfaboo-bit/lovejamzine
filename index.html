@@ -189,6 +189,16 @@ body{padding-top:54px}
 .top nav a:hover,.top nav a:focus-visible,.top nav a:active{background:var(--pink);color:#fff}
 .top nav a,.top nav a:nth-child(1),.top nav a:nth-child(2),.top nav a:nth-child(3){background:var(--pink);color:#fff;box-shadow:inset 0 -3px 0 rgba(0,0,0,.12)}
 .top nav a:hover,.top nav a:focus-visible,.top nav a:active{background:#fff;color:var(--pink);box-shadow:inset 0 0 0 1.5px var(--pink)}
+.top{padding-top:30px}
+.top{padding:0;height:0;min-height:0}
+.mast+.top+.notice,.top+.notice{margin-top:18px}
+.wrap{padding-top:22px}
+.mast{padding-top:10px;padding-bottom:6px}
+.mast+.top+.notice,.top+.notice{margin-top:26px}
+.hero{padding:64px 0 96px}
+@media (max-width:620px){.wrap{padding-top:16px}.top+.notice{margin-top:20px}.hero{padding:44px 0 72px}}
+.notice{margin-top:28px}
+@media (max-width:620px){.notice{margin-top:22px}}
 </style>
 </head>
 <body>
@@ -197,7 +207,7 @@ body{padding-top:54px}
   
   <div class="mast"><span>lOVE Jam ZINE</span><span>Paper Jazz Zine</span><span>DEC 2026 · TAIWAN</span></div>
   <header class="top">
-    <b style="display:flex;align-items:center;gap:10px"><img src="data:image/jpeg;base64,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" alt="" width="28" height="28" style="border-radius:50%">愛的果醬誌作樂團</b>
+    
     <nav><a href="#story">經歷</a><a href="#works">出版品</a><a href="#members">團員</a></nav>
   </header>
 
