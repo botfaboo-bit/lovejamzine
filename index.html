@@ -40,6 +40,7 @@ a{color:inherit;text-decoration:none}
 .btn:hover{filter:brightness(1.1)}
 .btn.o{background:transparent;color:var(--ink);border:1px solid var(--ink)}
 .btn.o:hover{background:var(--ink);color:var(--bg)}
+.reel{max-width:400px;margin:0 auto}.reel .fr{position:relative;width:100%;aspect-ratio:9/16;max-height:720px;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fafafa}.reel iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.reel p{text-align:center;margin:14px 0 0;font-size:13px}.reel p a{color:var(--muted);text-decoration:underline;text-decoration-color:var(--pink);text-underline-offset:4px}.reel p a:hover{color:var(--pink)}
 section{padding:68px 0;border-top:1px solid var(--line)}
 h2{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;font-weight:500;font-size:22px;letter-spacing:.14em;margin:0 0 6px}
 .lead{color:var(--muted);margin:0 0 36px;font-size:15px}
@@ -105,7 +106,7 @@ footer a:hover{color:var(--pink)}
 <div class="wrap">
   <header class="top">
     <b style="display:flex;align-items:center;gap:10px"><img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAQDAwMDAgQDAwMEBAQFBgoGBgUFBgwICQcKDgwPDg4MDQ0PERYTDxAVEQ0NExoTFRcYGRkZDxIbHRsYHRYYGRj/2wBDAQQEBAYFBgsGBgsYEA0QGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBj/wAARCABgAGADASIAAhEBAxEB/8QAHAABAAIDAQEBAAAAAAAAAAAAAAcIBAUGAwEC/8QAMBAAAQMEAgEDAwMCBwAAAAAAAQIDBAAFBhEHIRITMUEIIlEUYYEyUxUzQnGRodH/xAAcAQEAAgMBAQEAAAAAAAAAAAAABAUCAwYHAQj/xAAqEQACAgEEAQQBAwUAAAAAAAABAgARAwQFEiExBhMiQWEycZEUQlGBof/aAAwDAQACEQMRAD8AiOlKVcT9mRSlKRFKUpEUpSkRSlKRFKUpEUpSkRW7xPE75m2WRcdx2H+pnSCdAq8UoSBtS1K+Ege5/jskCtJ8VcPiN7iPBuH7vyrZIOQaiR0wJsiaR6rzh9MqQynyCe1qQN9e37VryvwHU571JvL7XpeeHGXyMeK0LHI9C+x9/wAyv/IvDOXcaW6Hcb05bpsCU4WEy7e8XEJdAJ8FbSCD9qv2+01HlWVE+18148MNxqEnCOO8WSbpcJ0xfrvFR8yOtns7dV2o77J+AcK3fT5iV+yPD5+NZhOueJ352Qw5ILAZkNLaacXoAjWiWlDtOxr53WC5aHz8ys0XqgaXCU3c8cq2TSnoUWUNXJQ5UXx5GV3pVk7H9OlgchWmzX+5XCLkV6nuuxWkkJMe3ME+S1o1rzWnx1+C4nr7VCsfmfjXi/FONH5tmYTZ75HnpjRY5uwluXBrYCnFI8j4dbPxrQB99Vl7yk0JKx+sdBl1SaXFyZmNAgdeavzZFgiwD4JPXcrpSlK2zqopSlIilKyrZIjxL1DlS4/6hhl9txxn+4lKgSn+QCP5pPjEgEgXO0sXCfKmR2xm42nC57kV5IW26+pDAWk+xHqKBIP51ViMr4bzp36aMS41xiFE9dtz9beHHZKWwHdFXhvvyHms9j+2K2WQZNgmT5TbM/Xzqu24zFZQtzHIsksuOrSSrxUhKgvvoKT4E9aB0eq18sco3LkLkufeocudEtfTEOL6yk+LSegVJB15KO1H8b18VFBfIR9VPL8Gp3j1BqcRpca4jzNo9K/YCnkV5MASfjQH58SUrJjuRfT9hV+VyBabFfccv4bhyrbGuJTIKgFAFO0DY0pW9HY6IPVfcd5FzPIsqxqdxfxNJGKYt6yGray6SlxbrakLKniAPMBZIH3HaiTvdVpWtayVrUpatHtR2f8AurlZXEzu32ri6z8VSXoGIOpitvTrepP3OLUn7nfkpKSpR+Cony71TItefJm7fNCmjdTquOTNm5WzckxgBKPxDH5FfiCO/wCJA2Rctcgw/qEezqdGVa75DUY6LbLbUUR2fEj0FJOiQQoknoknyGuq9Mq55yDKcan2RWKYjbWZyfF96Fb9PHZ2SFKUdEn51uur5usk/k76uX8WxGG29NZjMxXnCfFAKEla3HFfASFpSfnoAbOhXOZVwJcMY48uuZDNMbulvt60Mn9A6pwuPFwIU1vWgpJI+e/2rJSlCx3LHR5dlfHo8mpxqmZlTivZIv8ASOvz45fn8yIaVO2HfT1AvFmxO4ZNnTNmfyVtxyFbURC4+5oeSfE71oo+4kgAbSO91k3fgTDrdxzmVyh59IuF5xcqEoIi+nGC/dLOzslZGgSlRAUdarP3lupbN6t2xcvshyTddK1fq4eaquXV3VyAKU+aVtnSRSlKRHzv5pSlInb8bcWZNyfe34diSwxFipC5c+USllgHegddlR0dAfgk6HdWY4hwHHcKuMq8L5iRklvx1hx9+3xln9HBWpKtukBxQ2Ehz432TUa8GXnGrxwrl/FVxyWPjd0uzhejzn1BCXUlCElGyQDrw0U7BKVnXzX6zW4YnxLwBL4vxjJId+v98fDt1mwSC2y0NfZsEgbCQkJ3vRWTrYFRchZjxnmG/wCbXbnqsm1hioLKoUJdoQOWQuQQBRIABBvruZVmzrivB+drxeI2W3W/wMjgSG7hc24pQuI866F/Z0CRoH2B0fH37143jO+AzwenjWC5mT0KC8qUy6y020uY+QohbildeIK/YpH9I/AqDMbgiff20uRUSGUArd9VZQhCR/qUR3ofj5rowbPLucqUi0sMWi2N+oUlrxVKWekAk96PwP8An3qFqdWuHJw4k0LPj9gP3J6Eib02j27XDCRlyNjVGLKyAcgSmJaFH3GJ4oKAIN30SJLkfUBjDPOUPLYVguD9nstkVbLNEWUNqQ6QAXFjZASRtHRJ0Af2rn8O5vtNk41u2J5NgTOS/wCKXFy4yXHJhaS+4opV96fEk6UkEd1rmLVa4OMqk3KPH9VpQlywlsDav6g3+w7SNf8Atai9SF2fGPdyPcpx9V5TTA8dKH+X5kfaEp60O/8AaoeHd8eZ/bx477od/wDfHj7/ANj/AD1Qbb6m2rcco0Gj0bMS641Y5GAJS25gqpPEWWLAf3ITXK14WQ4h6W680whhC1qUlpBJS2CdhI33oe3f4rzpSujnvAFChFKUpPsUpSkRT+KUpE3NuyWfabaqJbm47JWfJb3p+S1n42T1ofjVeDt/uzza0OzFL9R4SHCUja1gAAnrsDXQ9q1tKjDR4AxfgLP3Xcpl9O7Wud9V/TocjGyxUFifqybPVCu6FCqoTZu5DeHo7jLsxS0uPB9zySCVrGtE9ew0OvavG4Xa5XVaVXCa7IKd+IWek799D2FYVKzTTYUIKoAR+BN2n2Xb9O65MOnRWW6IVQRYANEDqwADX0APAilKVulnFKUpEUpSkRSlKRFKUpEUpSkRSlKRP//Z" alt="" width="28" height="28" style="border-radius:50%">愛的果醬誌作樂團</b>
-    <nav><a href="#story">經歷</a><a href="#works">出版品</a><a href="#members">團員</a></nav>
+    <nav><a href="#story">經歷</a><a href="#works">出版品</a><a href="#video">影片</a><a href="#members">團員</a></nav>
   </header>
 
   <main>
@@ -179,6 +180,15 @@ footer a:hover{color:var(--pink)}
       <div class="cta">
         <div><h3>想帶一本回家？</h3><p>在商店選購共同出版品。</p></div>
         <a class="btn" href="https://famistore.famiport.com.tw/famistore/users/3108018/malls/6b1f6040a8751e946e30d5df" target="_blank" rel="noopener">前往商店</a>
+      </div>
+    </section>
+
+    <section id="video">
+      <h2>影片</h2>
+      <p class="lead">來看看樂團的日常。</p>
+      <div class="reel">
+        <div class="fr"><iframe src="https://www.instagram.com/reel/Dg6fimDhlaP/embed/" loading="lazy" allowfullscreen scrolling="no" title="Instagram Reels｜愛的果醬誌作樂團"></iframe></div>
+        <p><a href="https://www.instagram.com/reel/Dg6fimDhlaP/" target="_blank" rel="noopener">在 Instagram 觀看</a></p>
       </div>
     </section>
 
