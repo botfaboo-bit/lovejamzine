@@ -344,6 +344,11 @@ html,body{overflow-x:clip}
 /* depth of field */
 .cab::after{content:"";position:absolute;inset:0;z-index:5;pointer-events:none;border-radius:inherit;-webkit-backdrop-filter:blur(3.5px);backdrop-filter:blur(3.5px);background:rgba(236,229,213,.22);opacity:0;transition:opacity .55s ease}
 .cab.open::after{opacity:1}
+/* leaning last book, no plant on phones */
+.cab .bk{transition:transform .35s cubic-bezier(.3,.75,.2,1)}
+.cab .bk:last-child{--rot:-9deg;transform-origin:0 100%;margin-left:24px}
+.cab .bk.on:last-child{transform:rotate(0deg)}
+@media (max-width:620px){.cab-plant{display:none}.cab .bk:last-child{margin-left:20px}}
 </style>
 </head>
 <body>
