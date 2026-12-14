@@ -47,6 +47,23 @@ h2{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;font
 .row:first-of-type{border-top:1px solid var(--line)}
 .row time{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;color:var(--pink)}
 .row h3{margin:0;font-size:16px;font-weight:500}
+.tl-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.tl-tabs{display:flex;gap:4px;flex-wrap:wrap}.tl-tabs button{border:0;background:none;font:inherit;font-size:13px;color:var(--muted);padding:4px 9px;border-radius:999px;cursor:pointer;transition:background .2s,color .2s}.tl-tabs button:hover{color:var(--pink)}.tl-tabs button.on{background:var(--pink);color:#fff}
+.tl-ctl{display:flex;gap:6px}.tl-ctl button{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0;transition:border-color .2s,color .2s}.tl-ctl button:hover{border-color:var(--pink);color:var(--pink)}
+.tl-stage{display:grid;touch-action:pan-y}.tl-stage>.yr{grid-area:1/1;border-top:0;padding:12px 0 4px;opacity:0;visibility:hidden;transform:translateX(12px);transition:opacity .4s,transform .4s,visibility .4s}.tl-stage>.yr.on{opacity:1;visibility:visible;transform:none}
+.tl-prog{height:2px;background:var(--line);margin-top:12px;border-radius:2px;overflow:hidden}.tl-prog i{display:block;height:100%;width:0;background:var(--pink)}
+.tl-tabs{position:relative}.tl-tabs button{position:relative;z-index:1}.tl-tabs button.on{background:none;color:#fff}.tl-pill{position:absolute;top:0;left:0;border-radius:999px;background:var(--pink);z-index:0;transition:transform .5s cubic-bezier(.2,.8,.2,1),width .5s cubic-bezier(.2,.8,.2,1)}
+.tl-stage>.yr{transform:translateX(48px);transition:opacity .6s cubic-bezier(.2,.7,.2,1),transform .6s cubic-bezier(.2,.7,.2,1),visibility .6s}
+.tl-stage>.yr.past{transform:translateX(-48px)}
+.tl-stage>.yr.on{transform:none}
+.dg{display:block;height:1.2em;overflow:hidden;width:.62em;text-align:center}
+.dg .col{display:block}.dg .col span{display:block;height:1.2em;line-height:1.2em}
+.it{opacity:0;transform:translateY(12px)}
+.yr.on .it{opacity:1;transform:none;transition:opacity .6s ease,transform .6s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i)*120ms + 350ms)}
+.yr.on .it i{animation:pop .55s both;animation-delay:calc(var(--i)*120ms + 400ms)}
+@keyframes pop{0%{transform:scale(.5);opacity:0}60%{transform:scale(1.12);opacity:1}100%{transform:scale(1)}}
+.yr.on .yl span{animation:fadeup .6s both .5s}@keyframes fadeup{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.tl-stage>.yr,.tl-pill,.yr.on .it,.yr.on .it i,.yr.on .yl span{transition:none;animation:none}.it{opacity:1;transform:none}}
 .yr{display:grid;grid-template-columns:120px 1fr;gap:12px 24px;padding:26px 0;border-top:1px solid var(--line)}.yr:first-of-type{border-top:0;padding-top:8px}
 .yl b{display:block;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;font-weight:500;font-size:30px;line-height:1.2;color:var(--pink);letter-spacing:.02em}.yl span{font-size:11px;color:var(--muted);letter-spacing:.1em}
 .it{display:grid;grid-template-columns:48px 1fr;gap:12px;padding:11px 0;border-bottom:1px dashed var(--line)}.it:last-child{border-bottom:0}
@@ -98,7 +115,8 @@ footer a:hover{color:var(--pink)}
     <section id="story">
       <h2>經歷</h2>
       <p class="lead">2018 – 2026，依時間排列。</p>
-      <div class="yr"><div class="yl"><b>2018</b><span>創團・初心三本</span></div><div class="ys">
+      <div class="tl"><div class="tl-bar"><div class="tl-tabs" role="tablist"><button type="button">2018</button><button type="button">2019</button><button type="button">2020</button><button type="button">2022</button><button type="button">2023</button><button type="button">2024</button><button type="button">2025</button><button type="button">2026</button></div><div class="tl-ctl"><button type="button" id="tlPrev" aria-label="上一年"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" id="tlPlay" aria-label="播放"></button><button type="button" id="tlNext" aria-label="下一年"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div></div><div class="tl-stage">
+<div class="yr"><div class="yl"><b>2018</b><span>創團・初心三本</span></div><div class="ys">
         <div class="it"><i>12月</i><div><h3 class="hl">初心三本</h3><p>以「愛」為主題，推出《島嶼》《像鬼一樣喜歡》《彗星》，分別談暗戀、告白與失戀。</p></div></div>
         <div class="it"><i>12月</i><div><h3>牯嶺街書香創意市集</h3><p>首次出攤，帶著初心三本與讀者見面。</p></div></div>
         <div class="it"><i>12月</i><div><h3>獨立書店寄賣</h3><p>市集之後，三本 Riso 小書進到獨立書店寄賣。</p></div></div>
@@ -133,6 +151,7 @@ footer a:hover{color:var(--pink)}
         <div class="it"><i>11月</i><div><h3 class="hl">《角落》發行</h3><p>團員共同創作的合輯，從一片森林解構、重組而成。</p></div></div>
         <div class="it"><i>12月</i><div><h3>牯嶺街書香創意市集<em>最新</em></h3><p>以愛的果醬誌作樂團之名參加，與本屋書店合作互動企劃『K始創作！一起來玩吧！』。</p></div></div>
       </div></div>
+</div><div class="tl-prog"><i></i></div></div>
     </section>
 
     <section id="works">
@@ -186,6 +205,41 @@ document.querySelectorAll('.cover.hv').forEach(function(c){
   c.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>30){set(dx<0?1:0)}},{passive:true});
   set(0);
 });
+</script>
+<script>
+(function(){
+  var st=document.querySelector('.tl-stage');if(!st)return;
+  var slides=[].slice.call(st.querySelectorAll('.yr')),tabsBox=document.querySelector('.tl-tabs'),tabs=[].slice.call(tabsBox.querySelectorAll('button')),
+      play=document.getElementById('tlPlay'),prog=document.querySelector('.tl-prog i'),n=slides.length,cur=n-1,DUR=6500,t0=0,raf=null,started=false,
+      reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var ICON_PLAY='<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>',
+      ICON_PAUSE='<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>';
+  var pill=document.createElement('span');pill.className='tl-pill';tabsBox.insertBefore(pill,tabsBox.firstChild);
+  slides.forEach(function(s){
+    s.querySelectorAll('.it').forEach(function(it,k){it.style.setProperty('--i',k)});
+
+  });
+  function roll(){}
+  function movePill(){var b=tabs[cur];pill.style.width=b.offsetWidth+'px';pill.style.height=b.offsetHeight+'px';pill.style.transform='translate('+b.offsetLeft+'px,'+b.offsetTop+'px)'}
+  function show(i){var prev=cur;cur=(i+n)%n;
+    slides.forEach(function(s,k){s.classList.toggle('on',k===cur);s.classList.toggle('past',k<cur);s.setAttribute('aria-hidden',k===cur?'false':'true')});
+    tabs.forEach(function(b,k){b.classList.toggle('on',k===cur);b.setAttribute('aria-current',k===cur?'true':'false')});
+    movePill();roll(slides[cur])}
+  function frame(ts){if(!t0)t0=ts;var p=Math.min((ts-t0)/DUR,1);prog.style.width=(p*100)+'%';if(p>=1){t0=0;show(cur+1)}raf=requestAnimationFrame(frame)}
+  function start(){stop();t0=0;play.innerHTML=ICON_PAUSE;play.setAttribute('aria-label','暫停');play.dataset.on='1';raf=requestAnimationFrame(frame)}
+  function stop(){if(raf)cancelAnimationFrame(raf);raf=null;prog.style.width='0';play.innerHTML=ICON_PLAY;play.setAttribute('aria-label','播放');play.dataset.on=''}
+  function go(i){show(i);if(play.dataset.on){t0=0;prog.style.width='0'}}
+  tabs.forEach(function(b,k){b.addEventListener('click',function(){go(k)})});
+  document.getElementById('tlPrev').addEventListener('click',function(){go(cur-1)});
+  document.getElementById('tlNext').addEventListener('click',function(){go(cur+1)});
+  play.addEventListener('click',function(){if(play.dataset.on){stop()}else{if(cur===n-1)show(0);start()}});
+  var x0=null;st.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
+  st.addEventListener('touchend',function(e){if(x0===null)return;var d=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(d)>40)go(d<0?cur+1:cur-1)},{passive:true});
+  window.addEventListener('resize',movePill);
+  stop();slides.forEach(function(s,k){s.classList.toggle('past',k<cur)});movePill();
+  function first(){if(started)return;started=true;show(cur)}
+  if('IntersectionObserver' in window){new IntersectionObserver(function(es,o){if(es[0].isIntersecting){first();o.disconnect()}},{threshold:.25}).observe(st)}else{first()}
+})();
 </script>
 </body>
 </html>
