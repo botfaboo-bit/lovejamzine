@@ -262,6 +262,42 @@ html,body{overflow-x:clip}
 .fb-fold .th{display:block;top:0;bottom:0;width:1px;margin-left:0;border-radius:0;filter:none;background:rgba(35,20,6,.3);box-shadow:1px 0 0 rgba(255,255,255,.4)}
 .fb-fold.front .th{left:calc(50% + 9px)}.fb-fold.back .th{left:calc(50% - 9px)}
 .fb-hint{margin:12px 0 0;font-size:12px;color:var(--muted);letter-spacing:.06em}
+/* archive bookcase */
+.cab{--u:1.12;perspective:1200px;max-width:560px;margin:38px auto 0;position:relative}
+.cab-wall{position:relative;padding:40px 20px 0;background:linear-gradient(180deg,#e2d9c6,#ece5d5);border-radius:6px 6px 0 0;box-shadow:inset 0 12px 24px rgba(60,40,15,.18),inset 10px 0 16px -10px rgba(60,40,15,.2),inset -10px 0 16px -10px rgba(60,40,15,.2);transform-style:preserve-3d}
+.cab-wall::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22px;background:linear-gradient(0deg,rgba(60,40,15,.2),transparent);pointer-events:none}
+.cab-row{position:relative;display:flex;align-items:flex-end;justify-content:flex-start;min-height:calc(200px*var(--u) + 6px);transform-style:preserve-3d;transform:translateZ(10px)}
+.cab-plank{height:18px;background:linear-gradient(180deg,#e0d2b0 0 2px,#cdbd97 2px,#b9a781 70%,#a4926b);border-radius:0 0 4px 4px;box-shadow:0 12px 20px -8px rgba(40,25,8,.4)}
+.bk{position:relative;flex:none;width:calc(var(--d)*var(--u)*1px);height:calc(var(--h)*var(--u)*1px);margin:0 1px;padding:0;border:0;background:none;cursor:pointer;transform-style:preserve-3d;-webkit-tap-highlight-color:transparent;outline:none;font:inherit}
+.bk-in{position:absolute;inset:0;transform-style:preserve-3d;transform-origin:100% 50% 0;transition:transform .65s cubic-bezier(.3,.75,.2,1)}
+.bk .f{position:absolute;top:0;display:block}
+.bk .sp{left:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:linear-gradient(90deg,rgba(0,0,0,.24),rgba(255,255,255,.14) 20%,rgba(0,0,0,0) 52%,rgba(0,0,0,.2)),var(--sp);border-radius:1px}
+.bk .sp b{writing-mode:vertical-rl;font-size:11px;font-weight:500;letter-spacing:.14em;color:var(--ink);white-space:nowrap;max-height:92%;overflow:hidden}
+.bk .cv{left:100%;width:calc(var(--w)*var(--u)*1px);height:100%;transform-origin:0 50%;transform:rotateY(90deg);background:#fff center/cover no-repeat;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.bk .cv::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(40,25,8,.22),transparent 9%)}
+@media (hover:hover){.bk:hover .bk-in{transform:translateZ(36px) rotateY(-30deg)}}
+.bk:focus-visible .bk-in{transform:translateZ(36px) rotateY(-30deg)}
+.bk.on .bk-in{transform:translateX(var(--sx,0px)) translateZ(150px) translateY(-6px) rotateY(-90deg)}
+.bk.on .cv{box-shadow:inset 0 0 0 1px rgba(0,0,0,.08),0 16px 30px rgba(40,25,8,.35)}
+.cab-cap{margin:22px 0 0;text-align:center;min-height:44px;font-size:13px;letter-spacing:.08em;color:var(--muted)}
+.cab-cap b{display:block;font-size:17px;font-weight:700;color:var(--ink);letter-spacing:.08em;margin-bottom:2px}
+.bk .sp b.lg{font-size:9px;letter-spacing:.04em}
+@media (max-width:620px){.cab{--u:1}.cab-wall{padding:34px 12px 0}}
+/* line-frame bookcase */
+.cab{padding:20px 14px 0;background:none;border:1.5px solid rgba(0,0,0,.16);border-radius:4px;box-shadow:none}
+.cab-wall{background:none;box-shadow:none;border-radius:0;padding:0}
+.cab-wall::after{display:none}
+.cab-plank{margin:0 -14px;height:12px;background:none;border:0;border-top:1.5px solid rgba(0,0,0,.16);border-radius:0;box-shadow:none}
+.cab-cap a{color:inherit}
+.bk .sp{background:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n' x='0' y='0' width='100%' height='100%'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='2.4' numOctaves='2' seed='3'/%3E%3CfeColorMatrix values='0 0 0 0 0.1 0 0 0 0 0.07 0 0 0 0 0.05 0 0 0 .8 -.28'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23n)'/%3E%3C/svg%3E") 0 0/120px 120px,url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n' x='0' y='0' width='100%' height='100%'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='2.4' numOctaves='2' seed='8'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 0.95 0 0 0 .6 -.22'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23n)'/%3E%3C/svg%3E") 0 0/120px 120px,linear-gradient(90deg,rgba(0,0,0,.24),rgba(255,255,255,.14) 20%,rgba(0,0,0,0) 52%,rgba(0,0,0,.2)),var(--sp)}
+@media (max-width:620px){.cab{padding:14px 10px 0}.cab-plank{margin:0 -10px}}
+/* frame thickness + plant */
+.cab{padding:12px 12px 0}
+.cab-wall{position:relative;border:1.5px solid rgba(0,0,0,.16);border-bottom:0;border-radius:2px 2px 0 0;padding:22px 10px 0}
+.cab-plank{margin:0 -12px}
+.cab-plant{position:absolute;right:7%;bottom:-4px;width:78px;height:auto;pointer-events:none}
+@media (max-width:620px){.cab{padding:9px 9px 0}.cab-wall{padding:18px 8px 0}.cab-plank{margin:0 -9px}.cab-plant{width:56px;right:4%}}
+@media (max-width:359px){.cab-plant{display:none}}
 </style>
 </head>
 <body>
@@ -271,7 +307,7 @@ html,body{overflow-x:clip}
   <div class="mast"><span>lOVE Jam ZINE</span><span>Paper Jazz Zine</span><span>DEC 2026 · TAIWAN</span></div>
   <header class="top">
     
-    <nav><a href="#story">經歷</a><a href="#works">出版品</a><a href="#members">團員</a></nav>
+    <nav><a href="#story">經歷</a><a href="#works">出版品</a><a href="#archive">書櫃</a><a href="#members">團員</a></nav>
   </header>
 
   <main>
@@ -362,9 +398,18 @@ html,body{overflow-x:clip}
       </div>
     </section>
 
-    <section id="members">
+    <section id="archive">
       <span class="sec-no" aria-hidden="true">03</span>
-      <small class="kick"><b>03</b>MEMBERS</small>
+      <small class="kick"><b>03</b>ARCHIVE</small>
+      <h2>過往小誌</h2>
+      <p class="lead">曾經出版的小誌，收在這個書櫃裡。點一本，把它抽出來看封面。</p>
+      <div class="cab" id="cab"><div class="cab-wall"><svg class="cab-plant" viewBox="0 0 80 112" aria-hidden="true" fill="none" stroke="rgba(0,0,0,.16)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M40 62C40 50 40 40 40 30"/><path d="M40 30C33 22 33 12 40 4C47 12 47 22 40 30Z"/><path d="M40 4V24"/><path d="M40 46C52 44 61 36 61 25C49 26 40 33 40 46Z"/><path d="M40 46C50 38 54 33 57 29"/><path d="M40 54C28 52 19 44 19 34C31 35 40 42 40 54Z"/><path d="M40 54C30 46 26 41 23 38"/><path d="M40 62C32 62 26 58 24 51C32 51 38 55 40 62Z"/><path d="M14 62H66V71H14Z"/><path d="M18 71L24 105Q25 108 28 108H52Q55 108 56 105L62 71"/><path d="M21 88H59" stroke-dasharray="1 5"/></svg><div class="cab-row"><button type="button" class="bk" style="--h:196;--w:139;--d:28;--sp:#4d4230;--ink:#fff" data-t="島嶼" data-m="林思辰" aria-label="島嶼"><span class="bk-in"><i class="f sp"><b>島嶼</b></i><i class="f cv" style="background-image:url(shelf/s01.jpg)"></i></span></button><button type="button" class="bk" style="--h:180;--w:122;--d:24;--sp:#233861;--ink:#fff" data-t="彗星" data-m="Disturb" aria-label="彗星"><span class="bk-in"><i class="f sp"><b>彗星</b></i><i class="f cv" style="background-image:url(shelf/s02.jpg)"></i></span></button><button type="button" class="bk" style="--h:186;--w:132;--d:26;--sp:#58639f;--ink:#fff" data-t="那些真實的照片沒有比鬼魂更清晰" data-m="Disturb" aria-label="那些真實的照片沒有比鬼魂更清晰"><span class="bk-in"><i class="f sp"><b class="lg">那些真實的照片沒有比鬼魂更清晰</b></i><i class="f cv" style="background-image:url(shelf/s03.jpg)"></i></span></button><button type="button" class="bk" style="--h:182;--w:112;--d:30;--sp:#908677;--ink:#fff" data-t="OBSESSION" data-m="Disturb" aria-label="OBSESSION"><span class="bk-in"><i class="f sp"><b>OBSESSION</b></i><i class="f cv" style="background-image:url(shelf/s04.jpg)"></i></span></button><button type="button" class="bk" style="--h:170;--w:117;--d:22;--sp:#8f9c3c;--ink:#fff" data-t="有你一起" data-m="貓魚" aria-label="有你一起"><span class="bk-in"><i class="f sp"><b>有你一起</b></i><i class="f cv" style="background-image:url(shelf/s05.jpg)"></i></span></button><button type="button" class="bk" style="--h:190;--w:106;--d:24;--sp:#aca29b;--ink:#2a2118" data-t="Stuck卡關" data-m="Inez Chen" aria-label="Stuck卡關"><span class="bk-in"><i class="f sp"><b>Stuck卡關</b></i><i class="f cv" style="background-image:url(shelf/s06.jpg)"></i></span></button><button type="button" class="bk" style="--h:186;--w:101;--d:26;--sp:#b9a48f;--ink:#2a2118" data-t="星星之火" data-m="林思辰" aria-label="星星之火"><span class="bk-in"><i class="f sp"><b>星星之火</b></i><i class="f cv" style="background-image:url(shelf/s07.jpg)"></i></span></button><button type="button" class="bk" style="--h:176;--w:129;--d:24;--sp:#846442;--ink:#fff" data-t="像鬼一樣喜歡" data-m="貓魚" aria-label="像鬼一樣喜歡"><span class="bk-in"><i class="f sp"><b>像鬼一樣喜歡</b></i><i class="f cv" style="background-image:url(shelf/s08.jpg)"></i></span></button></div></div><div class="cab-plank"></div></div>
+      <p class="cab-cap" id="cabCap" aria-live="polite"><span class="cab-hint">點一本小誌，把它抽出來看封面</span></p>
+    </section>
+
+    <section id="members">
+      <span class="sec-no" aria-hidden="true">04</span>
+      <small class="kick"><b>04</b>MEMBERS</small>
       <h2>團員</h2>
       <p class="lead">每位創作者，是樂團裡的一個聲部。</p>
       <div class="members">
@@ -474,6 +519,18 @@ stage.addEventListener('keydown',function(e){if(e.key==='ArrowLeft'){e.preventDe
 var t=null,was=land;
 window.addEventListener('resize',function(){clearTimeout(t);t=setTimeout(function(){dims();try{pf.update();}catch(e){}cur();},160);});
 ui();
+})();
+</script>
+<script>(function(){
+var cab=document.getElementById('cab');if(!cab)return;
+var row=cab.querySelector('.cab-row'),cap=document.getElementById('cabCap'),bks=[].slice.call(row.querySelectorAll('.bk')),cur=null,HINT='點一本小誌，把它抽出來看封面';
+function say(t,m,u){cap.textContent='';if(t){var b=document.createElement('b');b.textContent=t;cap.appendChild(b);}if(m){cap.appendChild(document.createTextNode(m));}if(!t&&!m){var s=document.createElement('span');s.className='cab-hint';s.textContent=HINT;cap.appendChild(s);}}
+function close(){if(cur){cur.classList.remove('on');cur=null;}say('','');}
+function openB(b){if(cur)cur.classList.remove('on');var u=parseFloat(getComputedStyle(cab).getPropertyValue('--u'))||1,w=parseFloat(b.style.getPropertyValue('--w'))*u;b.style.setProperty('--sx',(row.clientWidth/2-(b.offsetLeft+b.offsetWidth+w/2))+'px');b.classList.add('on');cur=b;say(b.getAttribute('data-t'),b.getAttribute('data-m'),b.getAttribute('data-u'));}
+bks.forEach(function(b){b.addEventListener('click',function(e){e.stopPropagation();if(cur===b)close();else openB(b);});});
+document.addEventListener('click',function(e){if(cur&&!cab.contains(e.target))close();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+window.addEventListener('resize',function(){if(cur)openB(cur);});
 })();
 </script>
 </body>
